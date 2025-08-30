@@ -1,0 +1,61 @@
+\documentclass[12pt]{article}
+
+% ===== Idioma y fuentes modernas =====
+\usepackage{fontspec}          % NO usar inputenc/fontenc con Xe/LuaLaTeX
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\setmainfont{Latin Modern Roman} % o la que prefieras (p. ej., TeX Gyre Termes)
+
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+\hypersetup{hidelinks}
+
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  citestyle=authoryear,
+  sorting=nyt,
+  doi=true,
+  url=true,
+  eprint=false,
+  isbn=false,
+  giveninits=true,
+  uniquename=init,
+  maxcitenames=2,
+  maxbibnames=99,
+  dashed=false,
+  autolang=other,
+  date=long
+]{biblatex}
+\usepackage{csquotes}
+
+\DefineBibliographyStrings{spanish}{urlseen = {Consultado el}}
+
+\addbibresource{refs.bib}
+
+\title{Título de la investigación}
+\author{Tu Nombre}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este es un resumen de ejemplo para la investigación.
+\end{abstract}
+
+\section{Introducción}
+Ejemplo de cita: \parencite{obs2021}; narrativa: \textcite{kerzner2018}.
+
+\subsection{Subsección de ejemplo}
+
+Más texto con otra cita \parencite{obs2021}.
+
+\section{Conclusión}
+Aquí va la conclusión del documento.
+
+
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}
