@@ -2,9 +2,29 @@
 
 % ===== Idioma y fuentes modernas =====
 \usepackage{fontspec}          % NO usar inputenc/fontenc con Xe/LuaLaTeX
+\usepackage{unicode-math}
 \usepackage{polyglossia}
 \setmainlanguage{spanish}
-\setmainfont{Latin Modern Roman} % o la que prefieras (p. ej., TeX Gyre Termes)
+
+% Fuente a configurar: en Windows y Distribuciones basadas en Debian funcionara bien Latin Modern Roman o TeX Gyre Termes, Caso contrario instalar las fuentes en el Sistema Operativo, XeLaTeX utiliza las fuentes del Sistema y en ciertas distribuciones texlive puede no traer el paquete de fuentes requerido.
+
+\setmainfont[
+  Ligatures=TeX,
+  Numbers=Lining,
+  BoldFont={DejaVu Serif Bold},
+  ItalicFont={DejaVu Serif Italic},
+  BoldItalicFont={DejaVu Serif Bold Italic}
+]{DejaVu Serif}
+
+\setsansfont[
+  Scale=MatchLowercase
+]{DejaVu Sans}
+
+\setmonofont[
+  Scale=MatchLowercase
+]{Liberation Mono}
+
+\setmathfont{DejaVu Math TeX Gyre}
 
 \usepackage{microtype}
 \usepackage{hyperref}
@@ -51,6 +71,12 @@ Ejemplo de cita: \parencite{obs2021}; narrativa: \textcite{kerzner2018}.
 \subsection{Subsección de ejemplo}
 
 Más texto con otra cita \parencite{obs2021}.
+
+Ejemplo de formula matem\'atica con \LaTeX
+
+\begin{math}
+  x = 2
+\end{math}
 
 \section{Conclusión}
 Aquí va la conclusión del documento.
